@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>로또 6/45 추첨기</title>
+<title>Lotto-OP · 로또 6/45 / 연금복권720+</title>
 <style>
   :root{
     --bg:#0b1020;
@@ -304,10 +304,35 @@
   .rule-note{color:var(--muted);font-size:.7rem;margin-top:12px;line-height:1.6;}
 
   footer{text-align:center;color:var(--muted);font-size:.74rem;margin-top:26px;}
+
+  [hidden]{display:none !important;}
+  .lottery-nav{display:flex;justify-content:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;}
+  .lottery-nav button[aria-pressed="true"]{background:var(--accent);color:#091326;}
+  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fbc400;outline-offset:3px;}
+  #pensionPanel .panel{margin-bottom:16px;}
+  .pension-digits{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0;}
+  .pension-digit{display:inline-flex;align-items:center;justify-content:center;width:42px;height:52px;border-radius:12px;background:var(--glass);border:1px solid #4b6498;font-size:1.5rem;font-weight:800;}
+  .pension-digit:first-child{background:#694b20;}
+  #pBonus .pension-digit:first-child{background:var(--glass);}
+  .pension-form{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:16px 0;}
+  .pension-form label{display:flex;flex-direction:column;gap:6px;}
+  #pensionPanel input,#pensionPanel select{background:var(--panel2);color:var(--text);border:1px solid #52658d;border-radius:8px;padding:9px;font:inherit;max-width:100%;}
+  #pensionPanel a{color:var(--accent);}
+  .pension-table{width:100%;border-collapse:collapse;font-size:.85rem;}
+  .pension-table td,.pension-table th{text-align:left;padding:10px 5px;border-bottom:1px solid #2c3a66;}
+  .pension-game{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #2c3a66;}
+  #pensionPanel .status{min-height:24px;}
+  @media(max-width:420px){.pension-digit{width:32px;height:44px;font-size:1.2rem;}.pension-digits{gap:4px;}#pensionPanel .panel{padding:16px 10px;}}
 </style>
 </head>
 <body>
 <div class="app">
+  <nav class="lottery-nav" aria-label="복권 종류 선택">
+    <button id="lottoTab" aria-pressed="true" aria-controls="lottoPanel">Lotto 6/45</button>
+    <button id="pensionTab" aria-pressed="false" aria-controls="pensionPanel">연금복권 720+</button>
+  </nav>
+  <div id="lotteryNotice" role="status" class="sub"></div>
+  <main id="lottoPanel" aria-label="Lotto 6/45">
   <h1>로또 6/45 추첨기</h1>
   <div class="sub">1~45번 공 45개 · 공기압력 난류 혼합 · 6개 당첨번호 + 보너스 1개</div>
 
@@ -438,6 +463,57 @@
     <div class="result-box" id="resultBox"></div>
   </section>
 
+  </main>
+  <main id="pensionPanel" aria-label="연금복권720+" hidden>
+    <h1>연금복권 720+ 추첨기</h1>
+    <p class="sub">1~5조 · 6자리 번호 · 끝자리부터 연속 일치 · 데모 추첨</p>
+    <section class="panel">
+      <h2>당첨번호 추첨</h2>
+      <div id="pDraw" class="pension-digits" aria-label="당첨번호" aria-live="polite"></div>
+      <p style="text-align:center">보너스 (각 조)</p>
+      <div id="pBonus" class="pension-digits" aria-label="보너스 번호" aria-live="polite"></div>
+      <div class="controls">
+        <button id="pStart" class="btn-primary">추첨 시작</button>
+        <button id="pReset" class="btn-ghost">다시 추첨</button>
+        <button id="pQuick" class="btn-ghost">빠른 추첨</button>
+      </div>
+      <p id="pStatus" class="status" role="status">버튼을 눌러 데모 추첨을 시작하세요.</p>
+    </section>
+    <section class="panel">
+      <h2>내 번호 확인</h2>
+      <div class="game-count">
+        <label for="pCount">게임 수</label><select id="pCount"><option>1</option><option selected>5</option><option>10</option></select>
+        <span id="pBadge" class="count-badge"></span>
+        <button id="pCheck" class="btn-primary">결과 확인</button>
+        <button id="pClear" class="btn-ghost">게임 전체 삭제</button>
+        <button id="pInstant" class="btn-primary">즉시 게임 확인</button>
+      </div>
+      <form id="pForm" class="pension-form">
+        <label>조<select id="pGroup"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+        <label>6자리 번호<input id="pNumber" type="text" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="000000" required autocomplete="off"></label>
+        <button class="btn-primary" type="submit">내 게임 등록</button>
+        <button class="btn-ghost" type="button" id="pRandom">랜덤 선택</button>
+        <button class="btn-ghost" type="reset">입력 초기화</button>
+      </form>
+      <div class="game-count">
+        <label for="pTarget">희망등수</label><select id="pTarget"></select>
+        <button id="pSim" class="btn-ghost">목표까지 추첨</button>
+        <label for="pCompanion">함께추첨할 등수</label><select id="pCompanion"></select>
+        <span id="pTotal" class="count-badge">총 0게임</span>
+      </div>
+      <p class="rule-note">숫자 목표는 해당 등수 이상, 보너스 목표는 보너스 당첨입니다. 함께추첨은 같은 회차의 서로 다른 게임에서 정확히 일치해야 합니다. 1등·보너스 목표는 오래 걸릴 수 있으며 언제든 중지할 수 있습니다.</p>
+      <p id="pMessage" class="status" role="status"></p>
+      <div id="pGames"></div>
+      <div id="pResult" class="result-box" role="status"></div>
+    </section>
+    <section class="panel">
+      <h2>게임방법 · 당첨 구조 및 확률</h2>
+      <p class="rule-note">1게임 1,000원. 1~5조와 000000~999999 중 번호를 선택합니다. 같은 숫자의 반복과 선행 0을 허용하며 순서를 바꾸거나 정렬하지 않습니다. 3~7등은 조와 무관하게 1등 번호의 오른쪽 끝부터 연속 일치한 자리 수로 판정합니다.</p>
+      <table class="pension-table"><thead><tr><th>등위</th><th>조건</th><th>당첨금 (세전)</th><th>확률 약 1/</th></tr></thead><tbody id="pRules"></tbody></table>
+      <p class="rule-note">한 장이 여러 등위에 해당하면 최상위 당첨금만 지급합니다. 보너스 번호가 본 번호와 동일하면 일의 자리만 다시 추첨합니다. 이 화면은 임의 번호 시뮬레이션이며 실제 구매·당첨 결과와 무관합니다. 통계로 미래 당첨번호를 예측할 수 없습니다.</p>
+      <p><a href="https://www.dhlottery.co.kr/pt720/intro" target="_blank" rel="noopener noreferrer">공식 게임방법·당첨구조</a> · <a href="https://www.dhlottery.co.kr/pt720/stats" target="_blank" rel="noopener noreferrer">공식 통계</a> · <a href="https://www.dhlottery.co.kr/pt720/result" target="_blank" rel="noopener noreferrer">공식 추첨결과</a></p>
+    </section>
+  </main>
   <footer>Lotto-OP · 데모용 랜덤 추첨 시뮬레이터</footer>
 </div>
 
@@ -534,6 +610,12 @@
   var lastT = null;
   // ballSpeed scales simulated time; split into substeps so fast balls don't tunnel through each other.
   function physicsStep(t){
+    // 숨겨진 로또 드럼은 물리 연산과 DOM 갱신을 쉬게 한다.
+    if(document.getElementById('lottoPanel').hidden){
+      lastT = null;
+      animHandle = requestAnimationFrame(physicsStep);
+      return;
+    }
     if(lastT===null) lastT = t;
     var dt = Math.min((t-lastT)/1000, 0.05);
     lastT = t;
@@ -1170,6 +1252,11 @@
   registerBtn.addEventListener('click', registerGame);
   checkBtn.addEventListener('click', checkResult);
 
+  // 추첨 중 전환은 미완료 애니메이션을 숨기지 않도록 막고, 반복 계산은 전환 시 종료한다.
+  document.addEventListener('lotterychange', function(e){
+    if(drawing) e.preventDefault();
+    else simStop(true);
+  });
   buildBalls();
   buildPickGrid();
   buildCompanionOptions();
@@ -1177,5 +1264,160 @@
   animHandle = requestAnimationFrame(physicsStep);
 })();
 </script>
+<script>
+(function(){
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const labels = ['낙첨','1등','2등','3등','4등','5등','6등','7등','보너스'];
+  const prizes = ['', '월 700만 원 × 20년','월 100만 원 × 10년','100만 원','10만 원','5만 원','5천 원','1천 원','월 100만 원 × 10년'];
+  const conditions = ['', '조 + 6자리 모두 일치','다른 조 + 6자리 일치','끝 5자리 일치','끝 4자리 일치','끝 3자리 일치','끝 2자리 일치','끝 1자리 일치','각 조 보너스 6자리 일치'];
+  const odds = ['', '5,000,000','1,250,000','111,111','11,111','1,111','111','11','1,000,000'];
+  let games = [], draw = null, drawing = false, simulation = null;
+  const randomInt = max => Math.floor(Math.random()*max);
+  const ticket = () => ({group:1+randomInt(5), number:String(randomInt(1000000)).padStart(6,'0')});
+  function makeDraw(){
+    const main = ticket();
+    let bonus = String(randomInt(1000000)).padStart(6,'0');
+    // 공식 규칙: 전체 번호를 새로 생성하지 않고 일의 자리만 재추첨한다.
+    while(bonus === main.number) bonus = bonus.slice(0,5) + randomInt(10);
+    return {...main, bonus};
+  }
+  function evaluatePension(game, result){
+    let matches = 0;
+    for(let i=5;i>=0 && game.number[i]===result.number[i];i--) matches++;
+    if(matches===6) return game.group===result.group ? 1 : 2;
+    // 보너스는 3~7등보다 지급액이 높다. 중복 지급하지 않는다.
+    if(game.number===result.bonus) return 8;
+    return matches ? 8-matches : 0;
+  }
+  function digits(id, text){
+    $(id).replaceChildren(...Array.from(text, n => {
+      const el = document.createElement('span'); el.className='pension-digit'; el.textContent=n; return el;
+    }));
+  }
+  function showDraw(){
+    digits('pDraw', draw ? draw.group+'조'+draw.number : '?조??????');
+    digits('pBonus', draw ? draw.bonus : '??????');
+  }
+  function render(){
+    $('pBadge').textContent = games.length+' / '+$('pCount').value+' 게임 등록';
+    $('pGames').replaceChildren(...games.map((game,i) => {
+      const row = document.createElement('div'); row.className='pension-game';
+      const text = document.createElement('span');
+      text.textContent = (i+1)+'. '+game.group+'조 '+game.number+(game.rank==null ? '' : ' · '+labels[game.rank]+(game.rank ? ' · '+prizes[game.rank] : ''));
+      const remove = document.createElement('button'); remove.className='btn-ghost btn-sm'; remove.textContent='삭제';
+      remove.setAttribute('aria-label',(i+1)+'번째 연금복권 게임 삭제'); remove.disabled=!!simulation || drawing;
+      remove.onclick=()=>{games.splice(i,1); invalidateResults(); render();}; row.append(text,remove); return row;
+    }));
+    $('pCheck').disabled = drawing || !!simulation || !draw || !games.length;
+  }
+  function message(text){$('pMessage').textContent=text;}
+  function invalidateResults(){games.forEach(g=>g.rank=null); $('pResult').classList.remove('show');}
+  function lock(){
+    document.querySelectorAll('#pensionPanel button, #pensionPanel input, #pensionPanel select').forEach(el=>el.disabled=drawing || !!simulation);
+    $('pSim').disabled=drawing;
+    $('pSim').textContent=simulation ? '추첨 중지' : '목표까지 추첨'; render();
+  }
+  function randomGames(){
+    while(games.length<Number($('pCount').value)) games.push(ticket());
+    invalidateResults(); render(); message('');
+  }
+  function check(){
+    if(!draw){message('먼저 추첨을 진행하세요.');return;}
+    if(!games.length){message('게임을 먼저 등록하세요.');return;}
+    const tally=Array(9).fill(0);
+    games.forEach(g=>{g.rank=evaluatePension(g,draw); tally[g.rank]++;});render();
+    $('pResult').textContent='총 '+games.length+'게임 · '+labels.map((label,i)=>label+' '+tally[i]).join(' · ');
+    $('pResult').classList.add('show'); message('');
+  }
+  async function start(animated){
+    if(drawing || simulation) return;
+    drawing=true; draw=null; invalidateResults(); showDraw(); lock();
+    const next=makeDraw();
+    if(animated){
+      $('pStatus').textContent='조와 여섯 자리 번호를 추첨하고 있습니다…';
+      const text=next.group+'조'+next.number;
+      for(let i=0;i<text.length;i++){
+        if(text[i]==='조') continue;
+        await new Promise(resolve=>setTimeout(resolve,180));
+        digits('pDraw',text.slice(0,i+1)+'?'.repeat(text.length-i-1));
+      }
+      await new Promise(resolve=>setTimeout(resolve,300));
+    }
+    draw=next; drawing=false; showDraw();lock();message('');$('lotteryNotice').textContent='';
+    $('pStatus').textContent='데모 추첨 완료: '+draw.group+'조 '+draw.number+' · 보너스 각 조 '+draw.bonus;
+  }
+  function options(){
+    const old=$('pCompanion').value;
+    $('pCompanion').replaceChildren(new Option('-', '0'));
+    for(let i=1;i<=8;i++) if(i!==Number($('pTarget').value)) $('pCompanion').add(new Option(labels[i],String(i)));
+    if([...$('pCompanion').options].some(o=>o.value===old)) $('pCompanion').value=old;
+  }
+  function progress(st, text){
+    $('pTotal').textContent='총 '+(st.rounds*st.count).toLocaleString()+'게임';
+    message(labels[st.target]+' 목표 · '+text+' · '+st.rounds.toLocaleString()+'회차 × '+st.count+'게임 · '+((performance.now()-st.time)/1000).toFixed(1)+'초');
+  }
+  function stop(text){
+    if(!simulation)return;
+    const st=simulation; clearTimeout(st.timer);simulation=null;lock();progress(st,text);
+  }
+  function step(){
+    const st=simulation; if(!st)return;
+    const until=performance.now()+20;
+    do{
+      const batch=Array.from({length:st.count},ticket);
+      const ranks=batch.map(g=>evaluatePension(g,draw));
+      st.rounds++;
+      // 조합 가능한 서로 다른 두 게임을 탐색한다. 보너스는 숫자 등위의 '이상'에 포함하지 않는다.
+      const hit=ranks.findIndex((rank,i)=> (st.target===8 ? rank===8 : rank>0 && rank<=st.target) && (!st.companion || ranks.some((r,j)=>j!==i && r===st.companion)));
+      if(hit>=0){
+        games=batch;stop('목표 달성');check();progress(st,'목표 달성 · '+(hit+1)+'번째 게임');return;
+      }
+    }while(performance.now()<until);
+    progress(st,'추첨 중');st.timer=setTimeout(step,0);
+  }
+  $('pSim').onclick=()=>{
+    if(simulation){stop('중지됨');return;}
+    if(!draw){message('먼저 추첨을 진행하세요.');return;}
+    const count=Number($('pCount').value), companion=Number($('pCompanion').value);
+    if(companion && count<2){message('함께추첨할 등수는 2게임 이상에서 사용할 수 있습니다.');return;}
+    invalidateResults();simulation={count, companion, target:Number($('pTarget').value), rounds:0,time:performance.now(),timer:null};
+    lock();progress(simulation,'추첨 중');simulation.timer=setTimeout(step,0);
+  };
+  $('pForm').onsubmit=e=>{
+    e.preventDefault(); if(drawing || simulation)return;
+    if(!/^[0-9]{6}$/.test($('pNumber').value)){message('숫자 6자리를 입력하세요.');return;}
+    if(games.length>=Number($('pCount').value)){message('등록 가능한 게임 수를 모두 채웠습니다.');return;}
+    games.push({group:Number($('pGroup').value),number:$('pNumber').value});invalidateResults();render();message('등록했습니다.');
+  };
+  $('pRandom').onclick=randomGames;
+  $('pClear').onclick=()=>{games=[];invalidateResults();render();message('');};
+  $('pCount').onchange=()=>{games=games.slice(0,Number($('pCount').value));invalidateResults();render();};
+  $('pCheck').onclick=check;
+  $('pInstant').onclick=()=>{games=[];randomGames();check();};
+  $('pQuick').onclick=()=>start(false);
+  $('pStart').onclick=()=>start(true);
+  $('pReset').onclick=()=>{draw=null;invalidateResults();showDraw();render();$('pStatus').textContent='버튼을 눌러 데모 추첨을 시작하세요.';message('');};
+  for(let i=1;i<=8;i++){
+    $('pTarget').add(new Option(labels[i],String(i)));
+    const row=document.createElement('tr');
+    [labels[i],conditions[i],prizes[i],odds[i]].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.append(td);});
+    $('pRules').append(row);
+  }
+  $('pTarget').onchange=options;
+  document.addEventListener('lotterychange',e=>{if(drawing)e.preventDefault();else stop('메뉴 전환으로 중지됨');});
+  function selectLottery(pension){
+    if($('pensionPanel').hidden===!pension)return;
+    const event=new Event('lotterychange',{cancelable:true});
+    if(!document.dispatchEvent(event)){$('lotteryNotice').textContent='추첨이 완료된 뒤 복권 종류를 변경하세요.';return;}
+    $('lotteryNotice').textContent='';
+    $('lottoPanel').hidden=pension;$('pensionPanel').hidden=!pension;
+    $('lottoTab').setAttribute('aria-pressed',String(!pension));$('pensionTab').setAttribute('aria-pressed',String(pension));
+  }
+  $('lottoTab').onclick=()=>selectLottery(false);$('pensionTab').onclick=()=>selectLottery(true);
+  options();showDraw();render();
+})();
+</script>
+
 </body>
 </html>

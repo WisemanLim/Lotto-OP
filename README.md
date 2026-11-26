@@ -1,8 +1,25 @@
-# Lotto-OP — 로또 6/45 추첨기
+# Lotto-OP — 로또 6/45 · 연금복권720+ 추첨기
 
-빌드·백엔드 없이 **단일 HTML 파일**로 동작하는 로또 6/45 추첨 시뮬레이터입니다. GitHub Gist 등 One-Page 호스팅에 바로 올려 쓸 수 있도록 CSS·JS를 모두 `index.html` 한 파일에 인라인으로 담았습니다.
+빌드·백엔드 없이 **단일 HTML 파일**로 동작하는 로또 6/45 · 연금복권720+ 추첨 시뮬레이터입니다. GitHub Gist 등 One-Page 호스팅에 바로 올려 쓸 수 있도록 CSS·JS를 모두 `index.html` 한 파일에 인라인으로 담았습니다.
 
 **Live Demo:** https://wisemanlim.github.io/Lotto-OP/
+
+## 연금복권720+ (추가)
+
+상단 **Lotto 6/45 / 연금복권 720+** 버튼으로 게임을 선택합니다. 복권별 등록 게임과 당첨번호는 독립적으로 유지됩니다. 추첨 애니메이션 중에는 완료 후 전환할 수 있고, 반복 시뮬레이션은 메뉴 전환 시 중지됩니다.
+
+- 1~5조와 6자리 번호를 수동 등록하거나 랜덤 선택으로 남은 게임 수를 채웁니다. `000000`과 반복 숫자도 유효합니다.
+- 게임 수는 1/5/10게임. 개별·전체 삭제, 결과 확인, 즉시 게임 확인을 지원합니다.
+- 추첨 시작은 번호를 차례로 공개하고, 빠른 추첨은 즉시 확정합니다. 다시 추첨은 결과만 지우고 등록 게임을 보존합니다.
+- 1등은 조와 6자리, 2등은 다른 조와 6자리, 3~7등은 끝 5/4/3/2/1자리 연속 일치로 판정합니다.
+- 보너스는 각 조 6자리 일치이며 월 100만 원 × 10년입니다. 하위 등위와 중복 시 최상위 당첨금만 표시합니다. 본 번호와 보너스가 동일하면 보너스의 일의 자리만 재추첨합니다.
+- 희망등수와 함께추첨할 등수를 선택해 고정된 당첨번호에 대한 반복 게임을 실행·중지합니다. 숫자 목표는 해당 등수 이상, 보너스 목표는 정확한 보너스입니다. 함께추첨은 같은 회차의 서로 다른 게임에서 정확한 등위가 나와야 합니다.
+- 공식 통계는 링크로 제공합니다. 실제 회차 결과를 수집하지 않으며, 실제 구매나 당첨번호 예측 기능은 없습니다.
+
+공식 근거: [게임방법·당첨구조](https://www.dhlottery.co.kr/pt720/intro), [통계](https://www.dhlottery.co.kr/pt720/stats), [추첨결과](https://www.dhlottery.co.kr/pt720/result).
+요구사항과 검증: [PRD](PRD.md), [추적표](docs/IMPLEMENTATION-PLAN.md), [시험 결과](test/impl/1/result.md).
+
+아래 기존 로또 설명은 **Lotto 6/45 메뉴**에 적용됩니다.
 
 ## 실행 방법
 
@@ -130,7 +147,7 @@ Lotto-OP/
 
 ## 브라우저 호환성
 
-최신 Chrome/Edge/Safari/Firefox 기준으로 테스트했습니다(CSS Grid/Flexbox, requestAnimationFrame, Web Audio API 사용). Internet Explorer는 지원하지 않습니다.
+이번 변경은 Chrome 자동화로 검증했습니다. Firefox 네이티브 수동 검증은 도구 오류로 NOT_RUN이며 Edge/Safari는 이번 변경에서 미실행입니다. 최신 브라우저를 대상으로 합니다(CSS Grid/Flexbox, requestAnimationFrame, Web Audio API 사용). Internet Explorer는 지원하지 않습니다.
 
 ## 배포 (GitHub Pages)
 
